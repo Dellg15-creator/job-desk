@@ -1,0 +1,5 @@
+# Publish only the static site. Everything else in this folder is private.
+/*
+!/docs/
+!/README.md
+!/.gitignore

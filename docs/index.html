@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Charan's Job Desk — Hyderabad &amp; India</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f5f7fb; --card:#ffffff;
+    --teal:#0f766e; --teal-dark:#115e59; --navy:#0b1f3a;
+    --green:#166534; --green-bg:#dcfce7; --amber:#92400e; --amber-bg:#fef3c7;
+    --red:#991b1b; --red-bg:#fee2e2; --blue:#1e40af; --blue-bg:#dbeafe;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .hero{background:radial-gradient(1100px 420px at 15% -20%,#14b8a6 0%,transparent 58%),linear-gradient(135deg,#08172c,#0b2f4a 55%,#0f766e);color:#fff;padding:38px 0 30px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#99f6e4;font-weight:700}
+  h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.02em}
+  .sub{max-width:760px;color:#dbeafe;font-size:16px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;font-size:13px;color:#cbd5e1}
+  .dot{width:4px;height:4px;border-radius:50%;background:#5eead4;display:inline-block}
+  .tabs{display:flex;gap:8px;position:sticky;top:0;z-index:20;background:rgba(245,247,251,.94);backdrop-filter:blur(10px);padding:12px 0;overflow-x:auto;border-bottom:1px solid var(--line)}
+  .tabs button{border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center}
+  .tabs button:hover{color:var(--ink);background:#fff}
+  .tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tabs .count{background:rgba(15,23,42,.08);color:inherit;border-radius:999px;padding:1px 8px;font-size:12px}
+  .tabs button.active .count{background:rgba(255,255,255,.18)}
+  .controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:20px 0 18px}
+  .controls input,.controls select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+  .controls input:focus,.controls select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+  .section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:6px 0 14px}
+  .section-head h2{font-size:22px;margin:0;letter-spacing:-.01em}
+  .section-head p{margin:0;color:var(--muted);font-size:14px;max-width:720px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding-bottom:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.03);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:column;min-height:100%}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+  .company{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--teal-dark);text-transform:uppercase}
+  .card h3{font-size:18px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  .pill{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap;background:#f1f5f9;color:#475569}
+  .pill.verified{background:var(--green-bg);color:var(--green)}
+  .pill.likely{background:var(--amber-bg);color:var(--amber)}
+  .pill.unverified{background:var(--red-bg);color:var(--red)}
+  .pill.hold,.pill.skip{background:#f1f5f9;color:#475569}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .chip{font-size:12px;background:#f1f5f9;color:#334155;border-radius:999px;padding:4px 9px;border:1px solid #e2e8f0}
+  .chip.mode{background:var(--blue-bg);color:var(--blue);border-color:#bfdbfe}
+  .fit{font-size:14px;color:#334155;margin:0 0 12px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:auto 0 10px}
+  .facts div{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .facts span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .facts strong{font-size:12.5px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+  .verify{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  .verify strong{color:#334155}
+  .card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:#fff;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:800;border:0}
+  .btn:hover{background:var(--teal-dark);text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--line)}
+  .hint{font-size:12px;color:var(--muted);text-align:right}
+  .walk{display:flex;gap:14px}
+  .datebox{flex:0 0 58px;height:64px;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .datebox span{font-size:22px;font-weight:800}
+  .datebox strong{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#99f6e4;margin-top:5px}
+  .walk-body{flex:1;min-width:0}
+  .venue{font-size:13px;color:#334155;margin:0 0 10px}
+  .empty{border:1px dashed #cbd5e1;background:#fff;border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+  .board-links{margin:26px 0 34px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px}
+  .board-links h3{margin:0 0 4px;font-size:17px}
+  .board-links p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  .link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .link-grid a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:700;color:#334155;background:#fbfdff}
+  .link-grid a:hover{border-color:var(--teal);color:var(--teal-dark);text-decoration:none}
+  .table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:30px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#f8fafc}
+  tr:last-child td{border-bottom:0}
+  td a{font-weight:700}
+  .foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:12.5px}
+  .foot strong{color:#334155}
+  .notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:12px 14px;font-size:13px;margin:16px 0}
+  .hidden{display:none!important}
+  @media (max-width:860px){
+    .controls{grid-template-columns:1fr 1fr}
+    .section-head{flex-direction:column;align-items:flex-start;gap:4px}
+  }
+  @media (max-width:560px){
+    .hero{padding:28px 0 22px}
+    .controls{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .walk{flex-direction:column}
+    .datebox{flex-direction:row;gap:8px;width:fit-content;height:auto;padding:8px 12px}
+    .datebox strong{margin-top:0}
+    .facts{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Daily job scout · Hyderabad first · India-wide second</div>
+    <h1>Charan's Job Desk</h1>
+    <p class="sub">Fresher roles in analytics, MIS, QA and business analysis. Every card has a source link, a verification label and the one thing to check before applying.</p>
+    <div class="meta">
+      <span id="updated">Loading data…</span>
+      <span class="dot"></span>
+      <span id="counts"></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Job desk sections">
+    <button type="button" data-tab="hyderabad" class="active" role="tab" aria-selected="true">Hyderabad <span class="count" id="c-hyd">0</span></button>
+    <button type="button" data-tab="india" role="tab" aria-selected="false">India-wide <span class="count" id="c-ind">0</span></button>
+    <button type="button" data-tab="walkins" role="tab" aria-selected="false">Walk-ins &amp; events <span class="count" id="c-walk">0</span></button>
+    <button type="button" data-tab="tracker" role="tab" aria-selected="false">Tracker <span class="count" id="c-track">0</span></button>
+  </nav>
+
+  <section class="controls" aria-label="Filters">
+    <input id="search" type="search" placeholder="Search company, role, skill, location…" autocomplete="off">
+    <select id="track" aria-label="Filter by track">
+      <option value="">All tracks</option>
+      <option>Analytics</option>
+      <option>MIS</option>
+      <option>QA</option>
+      <option>BA</option>
+      <option>Data Ops</option>
+    </select>
+    <select id="status" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option>VERIFIED</option>
+      <option>LIKELY</option>
+      <option>UNVERIFIED</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="priority">Priority first</option>
+      <option value="company">Company A–Z</option>
+      <option value="role">Role A–Z</option>
+    </select>
+  </section>
+
+  <section id="panel-hyderabad" class="panel" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>Hyderabad</h2>
+        <p>0–1 year roles and Hyderabad-remote options. Apply to the top three first; the rest are a queue, not a to-do list.</p>
+      </div>
+    </div>
+    <div id="list-hyderabad" class="grid"></div>
+  </section>
+
+  <section id="panel-india" class="panel hidden" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>India-wide</h2>
+        <p>Remote-from-India roles and relocation options. Hyderabad stays the priority; this tab is for genuine remote work and clearly better offers in other cities.</p>
+      </div>
+    </div>
+    <div id="list-india" class="grid"></div>
+    <div class="board-links">
+      <h3>Search all India directly</h3>
+      <p>These are live search pages, not single postings. Use them when the daily list is thin; filter to 0–1 year and sort by newest.</p>
+      <div class="link-grid">
+        <a href="https://www.linkedin.com/jobs/search/?keywords=Data%20Analyst&location=India&f_E=1%2C2" target="_blank" rel="noopener">LinkedIn · Data Analyst <span>↗</span></a>
+        <a href="https://www.naukri.com/data-analyst-jobs?experience=0" target="_blank" rel="noopener">Naukri · Data Analyst <span>↗</span></a>
+        <a href="https://in.indeed.com/jobs?q=data+analyst+fresher&l=India" target="_blank" rel="noopener">Indeed · Data Analyst <span>↗</span></a>
+        <a href="https://www.foundit.in/srp/results?query=mis%20executive&locations=India" target="_blank" rel="noopener">Foundit · MIS Executive <span>↗</span></a>
+        <a href="https://cutshort.io/jobs/qa-jobs-in-india" target="_blank" rel="noopener">Cutshort · QA <span>↗</span></a>
+        <a href="https://wellfound.com/role/r/data-analyst" target="_blank" rel="noopener">Wellfound · Data Analyst <span>↗</span></a>
+        <a href="https://www.instahyre.com/jobs/" target="_blank" rel="noopener">Instahyre · Analytics <span>↗</span></a>
+        <a href="https://www.hirist.tech/search/qa-jobs" target="_blank" rel="noopener">Hirist · QA <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-walkins" class="panel hidden" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>Walk-ins &amp; events</h2>
+        <p>Call before travelling. A published fair is not a confirmed vacancy; a residential-flat “walk-in” is not a normal office drive.</p>
+      </div>
+    </div>
+    <div id="list-walkins" class="grid"></div>
+  </section>
+
+  <section id="panel-tracker" class="panel hidden" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>Tracker</h2>
+        <p>One row per lead. Update the status after applying; follow up once after 5–7 business days where a real contact exists.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Status</th><th>Next action</th><th>Source</th></tr></thead>
+        <tbody id="tracker-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="notice"><strong>Rules:</strong> no registration, training, assessment, equipment or offer fee. Never hand over original certificates. Get the employer, fixed pay, shift and venue in writing. Applications and calls are yours to complete.</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <strong>Charan's Job Desk</strong> · Fresher analytics, MIS, QA and business analysis roles in Hyderabad and across India.<br>
+    Refreshed daily at 7:00 AM IST. If a card looks stale, trust the source link over the card. Applications and calls are yours to complete.
+  </div>
+</footer>
+
+<script src="data/jobs.js"></script>
+<script>
+(function(){
+  const DATA = window.JOB_DATA || {hyderabad:[], india:[], walkins:[], tracker:[]};
+  const state = {tab:"hyderabad", q:"", track:"", status:"", sort:"priority"};
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const statusKey = (s) => String(s || "").toLowerCase().replace(/[^a-z]/g,"");
+  const pill = (s) => `<span class="pill ${statusKey(s)}">${esc(s || "ND")}</span>`;
+
+  function fmtUpdated(iso){
+    if(!iso) return "Not refreshed yet";
+    const d = new Date(iso);
+    if(isNaN(d)) return esc(iso);
+    return "Updated " + d.toLocaleString("en-IN", {day:"numeric", month:"short", hour:"numeric", minute:"2-digit", hour12:true});
+  }
+
+  function jobCard(j){
+    const link = j.source ? `<a class="btn" href="${esc(j.source)}" target="_blank" rel="noopener">${esc(j.action || "Open link")} ↗</a>` : "";
+    return `<article class="card">
+      <div class="card-top"><span class="company">${esc(j.company)}</span>${pill(j.status)}</div>
+      <h3>${esc(j.role)}</h3>
+      <div class="chips">
+        <span class="chip">${esc(j.track)}</span>
+        <span class="chip">${esc(j.location)}</span>
+        <span class="chip">${esc(j.experience)}</span>
+        ${j.workMode ? `<span class="chip mode">${esc(j.workMode)}</span>` : ""}
+      </div>
+      <p class="fit">${esc(j.fit)}</p>
+      <div class="facts">
+        <div><span>Pay</span><strong>${esc(j.pay || "ND")}</strong></div>
+        <div><span>Posted</span><strong>${esc(j.posted || "ND")}</strong></div>
+        <div><span>Resume</span><strong>${esc(j.resume || "—")}</strong></div>
+      </div>
+      <p class="verify"><strong>Verify:</strong> ${esc(j.verify || "Open the source and confirm the details.")}</p>
+      <div class="card-actions">${link}<span class="hint">${esc(j.relocation || "")}</span></div>
+    </article>`;
+  }
+
+  function walkCard(w){
+    const d = w.date ? new Date(w.date + "T00:00:00") : null;
+    const day = d && !isNaN(d) ? d.getDate() : "?";
+    const month = d && !isNaN(d) ? d.toLocaleString("en-IN", {month:"short"}) : "";
+    return `<article class="card walk">
+      <div class="datebox"><span>${day}</span><strong>${esc(month)}</strong></div>
+      <div class="walk-body">
+        <div class="card-top"><span class="company">${esc(w.name)}</span>${pill(w.status)}</div>
+        <h3>${esc(w.time)}</h3>
+        <p class="venue">${esc(w.venue)}</p>
+        <div class="facts">
+          <div><span>Eligibility</span><strong>${esc(w.eligibility)}</strong></div>
+          <div><span>Pay</span><strong>${esc(w.pay || "ND")}</strong></div>
+          <div><span>Contact</span><strong>${esc(w.contact || "ND")}</strong></div>
+        </div>
+        <p class="verify"><strong>Carry:</strong> ${esc(w.carry || "CVs and photocopies")}</p>
+        <div class="card-actions"><span class="hint">${esc(w.action || "")}</span>${w.link ? `<a class="btn" href="${esc(w.link)}" target="_blank" rel="noopener">Details ↗</a>` : ""}</div>
+      </div>
+    </article>`;
+  }
+
+  function matches(j){
+    const q = state.q.toLowerCase();
+    const text = [j.company, j.role, j.track, j.location, j.fit, j.verify].join(" ").toLowerCase();
+    if(q && !text.includes(q)) return false;
+    if(state.track && j.track !== state.track) return false;
+    if(state.status && j.status !== state.status) return false;
+    return true;
+  }
+
+  function sortJobs(list){
+    const copy = [...list];
+    if(state.sort === "company") copy.sort((a,b) => String(a.company).localeCompare(String(b.company)));
+    else if(state.sort === "role") copy.sort((a,b) => String(a.role).localeCompare(String(b.role)));
+    else copy.sort((a,b) => (a.priority ?? 99) - (b.priority ?? 99) || String(a.company).localeCompare(String(b.company)));
+    return copy;
+  }
+
+  function renderJobs(list, el, emptyText){
+    const items = sortJobs(list.filter(matches));
+    el.innerHTML = items.length ? items.map(jobCard).join("") : `<div class="empty">${esc(emptyText)}</div>`;
+  }
+
+  function renderTracker(){
+    const body = $("tracker-body");
+    const rows = DATA.tracker || [];
+    body.innerHTML = rows.length ? rows.map(t => `<tr>
+      <td>${esc(t.date)}</td>
+      <td><strong>${esc(t.company)}</strong></td>
+      <td>${esc(t.role)}</td>
+      <td>${pill(t.status)}</td>
+      <td>${esc(t.next)}</td>
+      <td>${t.source ? `<a href="${esc(t.source)}" target="_blank" rel="noopener">Open ↗</a>` : "—"}</td>
+    </tr>`).join("") : `<tr><td colspan="6">No tracker rows yet.</td></tr>`;
+  }
+
+  function renderAll(){
+    renderJobs(DATA.hyderabad || [], $("list-hyderabad"), "No Hyderabad roles match these filters. Clear the search or check the India-wide tab.");
+    renderJobs(DATA.india || [], $("list-india"), "No India-wide roles match these filters. Use the national search links below.");
+    const walks = (DATA.walkins || []).filter(w => {
+      const q = state.q.toLowerCase();
+      const text = [w.name, w.venue, w.eligibility, w.action].join(" ").toLowerCase();
+      return (!q || text.includes(q)) && (!state.status || w.status === state.status);
+    }).sort((a,b) => String(a.date).localeCompare(String(b.date)));
+    $("list-walkins").innerHTML = walks.length ? walks.map(walkCard).join("") : `<div class="empty">No walk-ins match these filters.</div>`;
+    renderTracker();
+  }
+
+  function setTab(tab){
+    state.tab = tab;
+    document.querySelectorAll(".tabs button").forEach(b => {
+      const on = b.dataset.tab === tab;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + tab));
+  }
+
+  function boot(){
+    $("updated").textContent = fmtUpdated(DATA.updated);
+    $("c-hyd").textContent = (DATA.hyderabad || []).length;
+    $("c-ind").textContent = (DATA.india || []).length;
+    $("c-walk").textContent = (DATA.walkins || []).length;
+    $("c-track").textContent = (DATA.tracker || []).length;
+    $("counts").textContent = `${(DATA.hyderabad||[]).length} Hyderabad · ${(DATA.india||[]).length} India-wide · ${(DATA.walkins||[]).length} walk-ins/events · ${(DATA.tracker||[]).length} tracked`;
+
+    document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    $("search").addEventListener("input", e => { state.q = e.target.value.trim(); renderAll(); });
+    $("track").addEventListener("change", e => { state.track = e.target.value; renderAll(); });
+    $("status").addEventListener("change", e => { state.status = e.target.value; renderAll(); });
+    $("sort").addEventListener("change", e => { state.sort = e.target.value; renderAll(); });
+
+    if(!window.JOB_DATA){
+      $("updated").textContent = "Data file not loaded";
+      $("list-hyderabad").innerHTML = `<div class="empty">Could not load <code>data/jobs.js</code>. Run the daily scout or open the file from the job-hunt folder.</div>`;
+    }
+    renderAll();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
