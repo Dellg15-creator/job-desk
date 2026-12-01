@@ -1,5 +1,7 @@
 # Job Desk — Hyderabad + India
 
+**Live site:** https://dellg15-creator.github.io/job-desk/
+
 A static dashboard of verified fresher job leads for a 2026 B.Tech CSE (Data Science) graduate: **Data Analyst / BI, MIS / Reporting, QA, and Business Analyst** roles, plus walk-in drives and free events in Hyderabad.
 
 Open **`index.html`** (or the GitHub Pages URL) and use the four tabs:
