@@ -32,6 +32,8 @@
   .tabs .count{background:rgba(15,23,42,.08);color:inherit;border-radius:999px;padding:1px 8px;font-size:12px}
   .tabs button.active .count{background:rgba(255,255,255,.18)}
   .controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:20px 0 18px}
+  .controls.one{grid-template-columns:1fr}
+  .controls.two{grid-template-columns:2fr 1fr}
   .controls input,.controls select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);outline:none}
   .controls input:focus,.controls select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
   .section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:6px 0 14px}
@@ -56,6 +58,7 @@
   .facts div{display:flex;flex-direction:column;gap:2px;min-width:0}
   .facts span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
   .facts strong{font-size:12.5px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+  .facts strong.urgent{color:var(--red)}
   .verify{font-size:12.5px;color:var(--muted);margin:0 0 12px}
   .verify strong{color:#334155}
   .card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
@@ -76,6 +79,10 @@
   .link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
   .link-grid a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:700;color:#334155;background:#fbfdff}
   .link-grid a:hover{border-color:var(--teal);color:var(--teal-dark);text-decoration:none}
+  .prep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .prep-grid div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdff}
+  .prep-grid strong{display:block;font-size:13px;color:#334155;margin-bottom:4px}
+  .prep-grid span{font-size:13px;color:var(--muted);line-height:1.4}
   .table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:30px}
   table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
   th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -88,11 +95,14 @@
   .hidden{display:none!important}
   @media (max-width:860px){
     .controls{grid-template-columns:1fr 1fr}
+    .controls.two{grid-template-columns:1fr 1fr}
     .section-head{flex-direction:column;align-items:flex-start;gap:4px}
   }
   @media (max-width:560px){
     .hero{padding:28px 0 22px}
     .controls{grid-template-columns:1fr}
+    .controls.two{grid-template-columns:1fr}
+    .prep-grid{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr}
     .walk{flex-direction:column}
     .datebox{flex-direction:row;gap:8px;width:fit-content;height:auto;padding:8px 12px}
@@ -106,7 +116,7 @@
   <div class="wrap">
     <div class="eyebrow">Daily job scout · Hyderabad first · India-wide second</div>
     <h1>Charan's Job Desk</h1>
-    <p class="sub">Fresher roles in analytics, MIS, QA and business analysis. Every card has a source link, a verification label and the one thing to check before applying.</p>
+    <p class="sub">Fresher roles in analytics, MIS, QA and business analysis, plus free hackathons and data challenges. Every card has a source link, a verification label and the one thing to check before applying.</p>
     <div class="meta">
       <span id="updated">Loading data…</span>
       <span class="dot"></span>
@@ -120,6 +130,7 @@
     <button type="button" data-tab="hyderabad" class="active" role="tab" aria-selected="true">Hyderabad <span class="count" id="c-hyd">0</span></button>
     <button type="button" data-tab="india" role="tab" aria-selected="false">India-wide <span class="count" id="c-ind">0</span></button>
     <button type="button" data-tab="walkins" role="tab" aria-selected="false">Walk-ins &amp; events <span class="count" id="c-walk">0</span></button>
+    <button type="button" data-tab="hackathons" role="tab" aria-selected="false">Hackathons <span class="count" id="c-hack">0</span></button>
     <button type="button" data-tab="tracker" role="tab" aria-selected="false">Tracker <span class="count" id="c-track">0</span></button>
   </nav>
 
@@ -190,6 +201,45 @@
     <div id="list-walkins" class="grid"></div>
   </section>
 
+  <section id="panel-hackathons" class="panel hidden" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>Hackathons &amp; data challenges</h2>
+        <p>Free analytics, data and AI events you can do online or in Hyderabad. Register only on the organiser's page. Entry fees, paid training and “guaranteed internship” offers are excluded.</p>
+      </div>
+    </div>
+    <div id="list-hackathons" class="grid"></div>
+
+    <div class="board-links">
+      <h3>Practice between hackathons</h3>
+      <p>Free, ongoing places to build a portfolio piece when no event fits your week.</p>
+      <div class="link-grid">
+        <a href="https://www.kaggle.com/competitions" target="_blank" rel="noopener">Kaggle · Playground <span>↗</span></a>
+        <a href="https://www.analyticsvidhya.com/datahack/" target="_blank" rel="noopener">Analytics Vidhya · DataHack <span>↗</span></a>
+        <a href="https://www.hackerearth.com/challenges/" target="_blank" rel="noopener">HackerEarth · Challenges <span>↗</span></a>
+        <a href="https://unstop.com/hackathons" target="_blank" rel="noopener">Unstop · Hackathons <span>↗</span></a>
+        <a href="https://www.devsafar.app/hackathons/in-hyderabad" target="_blank" rel="noopener">DevSafar · Hyderabad <span>↗</span></a>
+        <a href="https://techsnap.in/hackathons/city/hyderabad" target="_blank" rel="noopener">Techsnap · Hyderabad <span>↗</span></a>
+        <a href="https://devfolio.co/hackathons" target="_blank" rel="noopener">Devfolio · Open events <span>↗</span></a>
+        <a href="https://hackindia.org/hackathons" target="_blank" rel="noopener">HackIndia · Events <span>↗</span></a>
+      </div>
+    </div>
+
+    <div class="board-links">
+      <h3>A four-hour plan that still produces a demo</h3>
+      <p>Pick one event, not all six. A small finished project beats a half-built model.</p>
+      <div class="prep-grid">
+        <div><strong>1. Pick one question</strong><span>One sentence: who decides what, and what would change their mind?</span></div>
+        <div><strong>2. Use a public dataset</strong><span>Cite the source, check the licence and keep the raw file unchanged.</span></div>
+        <div><strong>3. Build the smallest demo</strong><span>Clean data, three findings, one chart or dashboard, one limitation.</span></div>
+        <div><strong>4. Rehearse the story</strong><span>Problem, data, finding, decision, next step. Three minutes, no jargon.</span></div>
+      </div>
+      <p style="margin-top:12px">After the event, add a five-line README and one screenshot to GitHub. That is the interview story, not the certificate.</p>
+    </div>
+
+    <div class="notice"><strong>Watch:</strong> Hack with Hyderabad 4.0 is listed for 18 Dec 2026, but the organiser has not published a registration page yet. Do not pay or share documents until an official page appears.</div>
+  </section>
+
   <section id="panel-tracker" class="panel hidden" role="tabpanel">
     <div class="section-head">
       <div>
@@ -210,15 +260,15 @@
 
 <footer class="foot">
   <div class="wrap">
-    <strong>Charan's Job Desk</strong> · Fresher analytics, MIS, QA and business analysis roles in Hyderabad and across India.<br>
-    Refreshed daily at 7:00 AM IST. If a card looks stale, trust the source link over the card. Applications and calls are yours to complete.
+    <strong>Charan's Job Desk</strong> · Fresher analytics, MIS, QA and business analysis roles in Hyderabad and across India, plus free hackathons and data challenges.<br>
+    Refreshed daily at 7:00 AM IST. If a card looks stale, trust the source link over the card. Applications, calls and registrations are yours to complete.
   </div>
 </footer>
 
 <script src="data/jobs.js"></script>
 <script>
 (function(){
-  const DATA = window.JOB_DATA || {hyderabad:[], india:[], walkins:[], tracker:[]};
+  const DATA = window.JOB_DATA || {hyderabad:[], india:[], walkins:[], hackathons:[], tracker:[]};
   const state = {tab:"hyderabad", q:"", track:"", status:"", sort:"priority"};
 
   const $ = (id) => document.getElementById(id);
@@ -276,6 +326,52 @@
     </article>`;
   }
 
+  function deadlineText(h){
+    if(!h.deadlineISO) return h.deadline || "Check the page";
+    const end = new Date(h.deadlineISO + "T23:59:59+05:30");
+    if(isNaN(end)) return h.deadline || "Check the page";
+    const days = Math.floor((end - new Date()) / 86400000);
+    if(days < 0) return h.deadline + " · check status";
+    if(days === 0) return h.deadline + " · today";
+    if(days <= 14) return h.deadline + ` · ${days}d left`;
+    return h.deadline;
+  }
+
+  function deadlineUrgent(h){
+    if(!h.deadlineISO) return false;
+    const end = new Date(h.deadlineISO + "T23:59:59+05:30");
+    if(isNaN(end)) return false;
+    const days = Math.floor((end - new Date()) / 86400000);
+    return days >= 0 && days <= 3;
+  }
+
+  function hackCard(h){
+    const link = h.link ? `<a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.action || "Open page")} ↗</a>` : "";
+    return `<article class="card">
+      <div class="card-top"><span class="company">${esc(h.mode)}</span>${pill(h.status)}</div>
+      <h3>${esc(h.name)}</h3>
+      <div class="chips">
+        <span class="chip">${esc(h.theme)}</span>
+        <span class="chip">${esc(h.dates)}</span>
+        <span class="chip">${esc(h.fee || "Free")}</span>
+      </div>
+      <p class="fit">${esc(h.fit)}</p>
+      <div class="facts">
+        <div><span>Deadline</span><strong class="${deadlineUrgent(h) ? "urgent" : ""}">${esc(deadlineText(h))}</strong></div>
+        <div><span>Team</span><strong>${esc(h.team || "Check page")}</strong></div>
+        <div><span>Prize</span><strong>${esc(h.prize || "None listed")}</strong></div>
+      </div>
+      <p class="verify"><strong>Prep:</strong> ${esc(h.prep || "Read the organiser page and confirm eligibility.")}</p>
+      <div class="card-actions">${link}<span class="hint">${esc(h.venue || "")}</span></div>
+    </article>`;
+  }
+
+  function matchesHack(h){
+    const q = state.q.toLowerCase();
+    const text = [h.name, h.mode, h.theme, h.dates, h.deadline, h.venue, h.eligibility, h.fit, h.prep, h.prize].join(" ").toLowerCase();
+    return !q || text.includes(q);
+  }
+
   function matches(j){
     const q = state.q.toLowerCase();
     const text = [j.company, j.role, j.track, j.location, j.fit, j.verify].join(" ").toLowerCase();
@@ -320,7 +416,29 @@
       return (!q || text.includes(q)) && (!state.status || w.status === state.status);
     }).sort((a,b) => String(a.date).localeCompare(String(b.date)));
     $("list-walkins").innerHTML = walks.length ? walks.map(walkCard).join("") : `<div class="empty">No walk-ins match these filters.</div>`;
+    const hacks = (DATA.hackathons || []).filter(matchesHack).sort((a,b) => (a.priority ?? 99) - (b.priority ?? 99));
+    $("list-hackathons").innerHTML = hacks.length ? hacks.map(hackCard).join("") : `<div class="empty">No hackathons match this search. Clear it or use the practice links below.</div>`;
     renderTracker();
+  }
+
+  function syncControls(){
+    const controls = document.querySelector(".controls");
+    if(!controls) return;
+    if(state.tab === "tracker"){
+      controls.classList.add("hidden");
+      return;
+    }
+    controls.classList.remove("hidden");
+    const showTrack = state.tab === "hyderabad" || state.tab === "india";
+    const showStatus = state.tab === "hyderabad" || state.tab === "india" || state.tab === "walkins";
+    const showSort = state.tab === "hyderabad" || state.tab === "india";
+    $("track").classList.toggle("hidden", !showTrack);
+    $("status").classList.toggle("hidden", !showStatus);
+    $("sort").classList.toggle("hidden", !showSort);
+    controls.classList.toggle("one", !showTrack && !showStatus && !showSort);
+    controls.classList.toggle("two", !showTrack && showStatus && !showSort);
+    if(!showTrack) { state.track = ""; $("track").value = ""; }
+    if(!showStatus) { state.status = ""; $("status").value = ""; }
   }
 
   function setTab(tab){
@@ -331,6 +449,7 @@
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     document.querySelectorAll(".panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + tab));
+    syncControls();
   }
 
   function boot(){
@@ -338,8 +457,9 @@
     $("c-hyd").textContent = (DATA.hyderabad || []).length;
     $("c-ind").textContent = (DATA.india || []).length;
     $("c-walk").textContent = (DATA.walkins || []).length;
+    $("c-hack").textContent = (DATA.hackathons || []).length;
     $("c-track").textContent = (DATA.tracker || []).length;
-    $("counts").textContent = `${(DATA.hyderabad||[]).length} Hyderabad · ${(DATA.india||[]).length} India-wide · ${(DATA.walkins||[]).length} walk-ins/events · ${(DATA.tracker||[]).length} tracked`;
+    $("counts").textContent = `${(DATA.hyderabad||[]).length} Hyderabad · ${(DATA.india||[]).length} India-wide · ${(DATA.walkins||[]).length} walk-ins/events · ${(DATA.hackathons||[]).length} hackathons · ${(DATA.tracker||[]).length} tracked`;
 
     document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
     $("search").addEventListener("input", e => { state.q = e.target.value.trim(); renderAll(); });
@@ -351,6 +471,7 @@
       $("updated").textContent = "Data file not loaded";
       $("list-hyderabad").innerHTML = `<div class="empty">Could not load <code>data/jobs.js</code>. Run the daily scout or open the file from the job-hunt folder.</div>`;
     }
+    syncControls();
     renderAll();
   }
 
