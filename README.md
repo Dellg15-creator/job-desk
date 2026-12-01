@@ -36,6 +36,7 @@ Then open http://localhost:8000.
 ## Notes
 
 - Applications, phone calls and event registrations are completed by the job seeker, not by the automation.
+- Roles you have not applied to stay on the list. If a posting closes, its card is marked **Posting closed · kept** and sorted last; it is never silently deleted.
 - Hackathons are free to enter; paid entry and "guaranteed internship" offers are excluded.
 - No registration, training, assessment, equipment or offer fees.
 - No original certificates are handed over.
