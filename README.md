@@ -2,13 +2,14 @@
 
 **Live site:** https://dellg15-creator.github.io/job-desk/
 
-A static dashboard of verified fresher job leads for a 2026 B.Tech CSE (Data Science) graduate: **Data Analyst / BI, MIS / Reporting, QA, and Business Analyst** roles, plus walk-in drives and free events in Hyderabad.
+A static dashboard of verified fresher job leads for a 2026 B.Tech CSE (Data Science) graduate: **Data Analyst / BI, MIS / Reporting, QA, and Business Analyst** roles, plus walk-in drives, free events and free analytics hackathons in Hyderabad or online.
 
-Open **`index.html`** (or the GitHub Pages URL) and use the four tabs:
+Open **`index.html`** (or the GitHub Pages URL) and use the five tabs:
 
 - **Hyderabad** — priority roles in the city.
 - **India-wide** — remote-from-India and relocation options, plus direct national search links.
 - **Walk-ins & events** — job melas, drives and meetups with call-first warnings.
+- **Hackathons** — free analytics/data events with deadlines, team size, prizes, a prep angle and official links.
 - **Tracker** — the current status of each lead.
 
 Every card carries a source link, a `VERIFIED` / `LIKELY` / `UNVERIFIED` label, experience, pay, the resume version to use, and the one detail to confirm before applying.
@@ -35,6 +36,7 @@ Then open http://localhost:8000.
 ## Notes
 
 - Applications, phone calls and event registrations are completed by the job seeker, not by the automation.
+- Hackathons are free to enter; paid entry and "guaranteed internship" offers are excluded.
 - No registration, training, assessment, equipment or offer fees.
 - No original certificates are handed over.
 - A social-media tip is never promoted to `VERIFIED` without an official source.
