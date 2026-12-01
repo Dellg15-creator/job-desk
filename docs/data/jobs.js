@@ -1,5 +1,5 @@
 window.JOB_DATA = {
-  updated: "2026-12-01T22:30:00+05:30",
+  updated: "2026-12-01T23:05:00+05:30",
   hyderabad: [
     {
       id: "hyd-sphinxhire",
