@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Charan's personal fresher job desk: analytics, MIS, QA and business-analysis roles in Hyderabad and India, plus walk-ins and free hackathons.">
 <title>Charan's Job Desk · Hyderabad data, MIS, QA &amp; BA roles</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c9490a'/%3E%3Cpath d='M8 24v-7M14 24V8M20 24v-10M26 24V6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -377,6 +378,57 @@
   .toast button{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap}
   .toast button:hover{background:var(--orange)}
 
+  /* ---------- resume & ATS ---------- */
+  body.resume-view .hero{display:none}
+  body.resume-view .layout{padding-top:22px}
+  .cv-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 0;font-size:11px;color:var(--muted)}
+  .cv-line b{font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);font-weight:800;margin-right:2px}
+  .kw{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;line-height:1.3;color:#4b5563;background:var(--surface-3);border:1px solid #e9ecf1;border-radius:6px;padding:2px 7px}
+  .kw.learn{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-line)}
+  .kw.miss{color:var(--red);background:var(--red-soft);border-color:var(--red-line)}
+
+  .ats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .ats-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:0 1px 1px rgba(16,24,40,.03)}
+  .ats-card label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#414957;margin-bottom:7px}
+  .ats-card textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:inherit;font-size:12.5px;line-height:1.55;color:var(--text);background:var(--surface-2);outline:none;transition:.13s}
+  .ats-card textarea:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(255,106,0,.13)}
+  .ats-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .ats-actions .btn{width:auto}
+  .ats-note{font-size:11px;line-height:1.5;color:var(--muted-2);margin:0}
+  .ats-result{margin-top:14px}
+  .ats-score-card{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .ats-ring{width:92px;height:92px;flex:0 0 92px;border-radius:50%;background:conic-gradient(var(--orange) calc(var(--pct) * 1%),var(--surface-3) 0);display:grid;place-items:center;position:relative}
+  .ats-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
+  .ats-ring strong{position:relative;font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .ats-ring small{position:relative;font-size:10px;color:var(--muted-2);margin-left:1px}
+  .ats-score-copy{min-width:0}
+  .ats-score-copy h3{margin:0;font-size:16px;letter-spacing:-.02em}
+  .ats-score-copy p{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .ats-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .ats-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .ats-box h4{margin:0 0 8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);font-weight:800}
+  .kw-row{display:flex;flex-wrap:wrap;gap:5px}
+  .ats-box .ats-note{margin-top:8px}
+  .ats-flags{margin-top:12px}
+  .flag-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .flag-list li{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:var(--muted)}
+  .flag-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;margin-top:6px;background:var(--green)}
+  .flag-list li.bad .flag-dot{background:var(--red)}
+  .flag-list li.warn .flag-dot{background:var(--amber)}
+  .ats-ok{margin:0;font-size:12.5px;color:var(--green);font-weight:600}
+  .bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .bank-sub{margin:18px 0 10px;padding-top:15px;border-top:1px solid var(--line-soft)}
+  .bank-sub h4{margin:0;font-size:13px;letter-spacing:-.01em;color:#0d1117}
+  .bank-sub p{margin:3px 0 0;font-size:11px;line-height:1.5;color:var(--muted-2)}
+  .bank-col{padding:12px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px}
+  .bank-col h4{margin:0 0 6px;font-size:13px;letter-spacing:-.01em}
+  .bank-col .ats-note{margin:8px 0 5px;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:800}
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .check-item{display:flex;gap:9px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:11px 12px}
+  .check-num{width:21px;height:21px;flex:0 0 21px;border-radius:6px;background:var(--orange-soft);border:1px solid var(--orange-line);color:var(--orange-ink);display:grid;place-items:center;font-size:10.5px;font-weight:800}
+  .check-item strong{display:block;font-size:12px;line-height:1.35;color:#0d1117}
+  .check-item p{margin:3px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}
+
   /* ---------- responsive ---------- */
   @media (max-width:1120px){
     .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -391,7 +443,7 @@
   }
   @media (min-width:821px) and (max-width:1080px){
     .topbar-side{display:none}
-    .tabs{overflow:visible}
+    .tabs button{font-size:12.5px;padding:7px 8px}
   }
   @media (max-width:980px){
     .layout{grid-template-columns:minmax(0,1fr)}
@@ -419,6 +471,8 @@
     .results-tools{width:100%;justify-content:flex-start}
     .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .walk-details{grid-template-columns:1fr}
+    .ats-grid,.ats-cols,.bank-grid,.checklist{grid-template-columns:1fr}
+    .ats-score-card{flex-direction:column;align-items:flex-start}
   }
   @media (max-width:560px){
     .topbar-side .top-updated{display:none}
@@ -457,6 +511,7 @@
 </style>
 </head>
 <body>
+<script>if(location.hash === "#resume") document.body.classList.add("resume-view");</script>
 <a class="skip-link" href="#results">Skip to the job list</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -472,6 +527,7 @@
       <button type="button" id="tab-walkins" data-tab="walkins" role="tab" aria-selected="false" aria-controls="panel-walkins">Walk-ins <span class="count" data-count="walkins">0</span></button>
       <button type="button" id="tab-hackathons" data-tab="hackathons" role="tab" aria-selected="false" aria-controls="panel-hackathons">Hackathons <span class="count" data-count="hackathons">0</span></button>
       <button type="button" id="tab-tracker" data-tab="tracker" role="tab" aria-selected="false" aria-controls="panel-tracker">Tracker <span class="count" data-count="tracker">0</span></button>
+      <button type="button" id="tab-resume" data-tab="resume" role="tab" aria-selected="false" aria-controls="panel-resume">Resume &amp; ATS</button>
     </nav>
     <div class="topbar-side">
       <span class="pulse" aria-hidden="true"></span>
@@ -687,6 +743,60 @@
           <p class="table-note">A lead is never closed just because time passed. Close it only after you applied and were rejected or withdrew, or when you ask to drop it. Follow up once after 5–7 business days where a real contact exists.</p>
         </section>
 
+        <section id="panel-resume" class="panel hidden" role="tabpanel" aria-labelledby="tab-resume">
+          <div class="callout info"><span class="c-icon" data-icon="shield"></span><span><strong>Nothing leaves this page.</strong> Paste your resume and a job description to check keyword match, banned words, em dashes, pipes and copied JD sentences. The score is a local keyword check, not a recruiter's ATS.</span></div>
+
+          <div class="ats-grid">
+            <div class="ats-card">
+              <label for="ats-resume">Your resume text <span class="ats-note">Plain text, not a screenshot</span></label>
+              <textarea id="ats-resume" spellcheck="false" placeholder="Paste your resume here. Include the summary, skills, experience bullets and projects."></textarea>
+            </div>
+            <div class="ats-card">
+              <label for="ats-jd">Job description <span class="ats-note">Paste the full JD</span></label>
+              <textarea id="ats-jd" spellcheck="false" placeholder="Paste the job description here. The checker looks for skills and tools, not exact sentences."></textarea>
+            </div>
+          </div>
+
+          <div class="ats-actions">
+            <button type="button" class="btn primary" id="ats-run">Check match</button>
+            <button type="button" class="btn ghost" id="ats-clear">Clear</button>
+            <span class="ats-note">Runs in your browser. No upload, no account, no storage.</span>
+          </div>
+          <div id="ats-result" class="ats-result" aria-live="polite"></div>
+
+          <div class="resource-card">
+            <div class="resource-head">
+              <div><h3>Keywords by track</h3><p>Use the words the role asks for, but add only what you can explain in an interview. The amber words are worth learning before you claim them.</p></div>
+              <span class="resource-badge">9 tracks</span>
+            </div>
+            <div class="bank-grid" id="ats-bank"></div>
+            <div class="bank-sub">
+              <h4>More fresher tracks</h4>
+              <p>Junior data engineer, junior data scientist, graduate trainee and operations analyst roles use different words for the same foundation.</p>
+            </div>
+            <div class="bank-grid" id="ats-bank-more"></div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-head">
+              <div><h3>What gets a fresher resume rejected</h3><p>Skills that do not match the role, copied JD sentences, buzzwords, em dashes and pipe-heavy formatting. Fix these before you apply.</p></div>
+            </div>
+            <div class="checklist" id="ats-checklist"></div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-head">
+              <div><h3>Resume links that still work</h3><p>Fresher-specific guidance, not the experienced mid-level samples.</p></div>
+              <span class="resource-badge">3 links</span>
+            </div>
+            <div class="link-grid">
+              <a href="https://www.naukri.com/campus/career-guidance/data-analyst-resume-for-freshers" target="_blank" rel="noopener">Naukri · Data Analyst resume for freshers <span>↗</span></a>
+              <a href="https://www.naukri.com/career-advice/data-analyst-resume-sample-ffid" target="_blank" rel="noopener">Naukri · Data Analyst sample guide <span>↗</span></a>
+              <a href="https://resume.naukri.com/" target="_blank" rel="noopener">Naukri · Resume samples <span>↗</span></a>
+            </div>
+          </div>
+        </section>
+
         <div class="notes-grid">
           <div class="callout"><span class="c-icon" data-icon="bookmark"></span><span><strong>Live roles only.</strong> Closed or expired postings are not shown. When you apply or mark a role applied, it leaves the feed and stays in the tracker.</span></div>
           <div class="callout"><span class="c-icon" data-icon="shield"></span><span><strong>No fees. No originals.</strong> Never pay a registration, training or offer fee; never hand over original certificates. Applications and calls are yours to complete.</span></div>
@@ -700,7 +810,7 @@
   <div class="wrap foot-inner">
     <div>
       <div class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-7M10 19V5M16 19v-9M22 19V8"/></svg></span>Charan's Desk</div>
-      <p>Personal fresher job desk for Hyderabad and India. Built around analytics, MIS, QA and business analysis — not a firehose of unrelated listings.</p>
+      <p>Personal fresher job desk for Hyderabad and India. Built around analytics, MIS, QA, business analysis and adjacent data tracks, not a firehose of unrelated listings.</p>
     </div>
     <div>
       <p><strong>Refreshed daily at 7:00 AM IST.</strong><br><span data-updated>Loading…</span>. If a card looks stale, trust the source link over the card.</p>
@@ -717,7 +827,7 @@
   "use strict";
 
   const DATA = window.JOB_DATA || {hyderabad:[], india:[], walkins:[], hackathons:[], tracker:[]};
-  const TABS = ["hyderabad","india","walkins","hackathons","tracker"];
+  const TABS = ["hyderabad","india","walkins","hackathons","tracker","resume"];
   const APPLIED_STATUSES = new Set(["applied","replied","screening","interview","offer","closed"]);
   const LOCAL_KEY = "jobDeskAppliedV1";
   const state = {tab:"hyderabad", q:"", track:"", posted:"", status:"", sort:"newest", walkWindow:"", mode:"", hackWindow:""};
@@ -993,6 +1103,7 @@
           ${j.resume ? `<span class="tag resume">CV · ${esc(j.resume)}</span>` : ""}
         </div>
         <p class="fit">${esc(j.fit || "")}</p>
+        ${cvKeywordsHTML(j)}
         <p class="check">${icon("shield")}<span><b>Check before applying:</b> ${esc(j.verify || "Open the source and confirm the details.")}</span></p>
       </div>
       <div class="job-side">
@@ -1105,6 +1216,196 @@
     {title:"Build the smallest demo", text:"Clean data, three findings, one chart or dashboard, one limitation."},
     {title:"Rehearse the story", text:"Problem, data, finding, decision, next step. Three minutes, no jargon."}
   ];
+
+  const CV_KEYWORDS = {
+    Analytics:["SQL","Python","Excel","Power BI","data cleaning","EDA","dashboard","KPI"],
+    MIS:["Excel","pivot tables","Power BI","SQL","reporting","reconciliation","data validation","KPI"],
+    QA:["SQL checks","data validation","defect log","documentation","Excel"],
+    BA:["requirements","documentation","SQL","Excel","process notes","stakeholder updates"],
+    "Data Ops":["data quality","SQL","Excel","validation","documentation"],
+    "Data Engineer":["SQL","Python","PySpark","Databricks","data pipeline","data validation","Git"],
+    "Data Scientist":["Python","Pandas","SQL","statistics","EDA","data cleaning","Matplotlib"],
+    "Graduate Trainee":["Excel","SQL","Python","Power BI","documentation","data validation","Git"],
+    Operations:["Excel","SQL","reporting","reconciliation","KPI","data validation","documentation"]
+  };
+
+  const KEYWORD_BANK = [
+    {track:"Data Analyst / BI", have:["SQL","Python","Pandas","NumPy","Excel","Power BI","Databricks","PySpark","data cleaning","EDA","dashboard","KPI","data validation","descriptive statistics"], learn:["dbt","Airflow","A/B testing","regression"]},
+    {track:"MIS / Reporting", have:["Excel","pivot tables","Power BI","SQL","reporting","reconciliation","data validation","KPI"], learn:["Power Query","VLOOKUP","INDEX-MATCH","macros"]},
+    {track:"QA / Testing", have:["SQL checks","data validation","defect log","documentation","Excel"], learn:["test cases","regression testing","UAT","Selenium"]},
+    {track:"Business Analyst", have:["requirements","documentation","SQL","Excel","process notes","stakeholder updates"], learn:["user stories","acceptance criteria","Jira","process mapping"]},
+    {track:"Data Ops", have:["data quality","SQL","Excel","validation","documentation"], learn:["annotation","SOP writing","data dictionaries"]}
+  ];
+
+  const KEYWORD_BANK_MORE = [
+    {track:"Data Engineer (Junior)", have:["SQL","Python","PySpark","Spark SQL","Databricks","data pipelines","data validation","Git"], learn:["Airflow","dbt","Kafka","Docker","AWS"]},
+    {track:"Data Scientist (Junior)", have:["Python","Pandas","NumPy","SQL","descriptive statistics","EDA","data cleaning","Matplotlib"], learn:["scikit-learn","regression","A/B testing","feature engineering","model evaluation"]},
+    {track:"Graduate Trainee", have:["Excel","SQL","Python","Power BI","documentation","data validation","Git"], learn:["Agile","Jira","UAT","stakeholder updates"]},
+    {track:"Operations Analyst", have:["Excel","SQL","reporting","reconciliation","KPI","data validation","documentation"], learn:["Power Query","macros","process mapping","SLA reporting"]}
+  ];
+
+  const ATS_CHECKLIST = [
+    {t:"One column, standard headings", d:"No tables, text boxes, icons or two-column layouts. Use Summary, Skills, Education, Experience, Projects."},
+    {t:"Every bullet has a fact", d:"A number, dataset, tool or problem solved. Cut any line you cannot explain for a minute."},
+    {t:"Vary the bullets", d:"Mix 6-word and 20-word lines. Do not start every line with Built or Developed."},
+    {t:"Summary names your real work", d:"Two or three sentences. No passionate, eager or seeking."},
+    {t:"Skills stay short", d:"Only tools you can answer three questions about. Mark the rest as learning."},
+    {t:"No em dashes or pipes", d:"Use commas, colons or plain hyphens. Keep one date format: Feb 2026 - Jul 2026."},
+    {t:"No copied JD sentences", d:"Take the skill names you truly have, then write your own line."},
+    {t:"Links open and match", d:"GitHub, LinkedIn and live demos should tell the same story as the resume."},
+    {t:"One page", d:"Cut anything that does not help the target role."},
+    {t:"Read it aloud", d:"Change any line you would never say. Add one detail only you know."}
+  ];
+
+  const BANNED_WORDS = [
+    "passionate","quick learner","hardworking","results driven","dynamic","motivated","leverage",
+    "spearheaded","seamless","robust","cutting edge","state of the art","best practices",
+    "clean efficient code","contributing to data driven solutions","collaborated on documentation",
+    "demonstrating continuous learning","willingness to learn","eager to","seeking an opportunity"
+  ];
+
+  const SKILL_TERMS = [
+    "sql","python","pandas","numpy","matplotlib","seaborn","excel","pivot tables","power bi","tableau",
+    "databricks","pyspark","spark sql","apache spark","git","github","data cleaning","data validation",
+    "data quality","data transformation","eda","exploratory data analysis","dashboard","dashboards","kpi",
+    "reporting","reconciliation","etl","data pipeline","data pipelines","data warehouse","data modelling",
+    "data modeling","descriptive statistics","statistics","regression","machine learning","aws","azure","gcp",
+    "snowflake","dbt","airflow","java","scala","sas","spss","sap","oracle","mysql","postgresql","mongodb",
+    "jira","confluence","agile","scrum","user stories","acceptance criteria","uat","test cases","manual testing",
+    "selenium","api testing","postman","rest api","business analysis","requirements gathering",
+    "stakeholder management","documentation","process improvement","mis","advanced excel","vlookup","xlookup",
+    "index match","power query","macros","vba","google sheets","looker","qlikview","qlik sense","microstrategy",
+    "cognos","ssis","informatica","talend","hadoop","hive","kafka","docker","kubernetes","linux",
+    "shell scripting","c++","c#","javascript","html","css","django","flask","streamlit","scikit learn",
+    "tensorflow","pytorch","nlp","data entry","communication","problem solving","teamwork",
+    "a/b testing","feature engineering","model evaluation","process mapping","sla","sla reporting"
+  ];
+
+  const CORE_TERMS = new Set(["sql","python","excel","power bi","tableau","databricks","pyspark",
+    "data cleaning","data validation","dashboard","dashboards","reporting","statistics",
+    "descriptive statistics","etl","data pipeline","data pipelines","data quality"]);
+
+  function normText(s){
+    return " " + String(s || "").toLowerCase().replace(/[^a-z0-9+#]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+  }
+
+  function hasTerm(norm, term){
+    return norm.includes(" " + term + " ");
+  }
+
+  function cvKeywordsHTML(j){
+    const list = CV_KEYWORDS[j.track];
+    if(!list || !list.length) return "";
+    return `<p class="cv-line"><b>CV keywords</b>${list.slice(0, 6).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</p>`;
+  }
+
+  function bankHTML(groups){
+    return groups.map(g => `<div class="bank-col"><h4>${esc(g.track)}</h4><p class="ats-note">Can claim now</p><div class="kw-row">${g.have.map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div><p class="ats-note">Learn before adding</p><div class="kw-row">${g.learn.map(k => `<span class="kw learn">${esc(k)}</span>`).join("")}</div></div>`).join("");
+  }
+
+  function renderAtsStatic(){
+    const bank = $("ats-bank");
+    if(bank) bank.innerHTML = bankHTML(KEYWORD_BANK);
+    const bankMore = $("ats-bank-more");
+    if(bankMore) bankMore.innerHTML = bankHTML(KEYWORD_BANK_MORE);
+    const list = $("ats-checklist");
+    if(list){
+      list.innerHTML = ATS_CHECKLIST.map((c, i) => `<div class="check-item"><span class="check-num">${i + 1}</span><div><strong>${esc(c.t)}</strong><p>${esc(c.d)}</p></div></div>`).join("");
+    }
+  }
+
+  function copiedPhrase(resume, jd){
+    const sentences = (s) => String(s || "").toLowerCase()
+      .split(/[.!?;\n]+/)
+      .map(x => x.replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean))
+      .filter(w => w.length >= 8);
+    const rs = sentences(resume), js = sentences(jd);
+    for(const rw of rs){
+      for(const jw of js){
+        const map = new Map();
+        for(let i = 0; i <= jw.length - 8; i++){
+          const key = jw.slice(i, i + 8).join(" ");
+          if(!map.has(key)) map.set(key, i);
+        }
+        for(let i = 0; i <= rw.length - 8; i++){
+          const key = rw.slice(i, i + 8).join(" ");
+          if(!map.has(key)) continue;
+          const j = map.get(key);
+          let len = 8;
+          while(i + len < rw.length && j + len < jw.length && rw[i + len] === jw[j + len]) len++;
+          return rw.slice(i, i + len).join(" ");
+        }
+      }
+    }
+    return "";
+  }
+
+  function atsRun(){
+    const resume = ($("ats-resume").value || "").trim();
+    const jd = ($("ats-jd").value || "").trim();
+    const out = $("ats-result");
+    if(!out) return;
+    if(!resume || !jd){
+      out.innerHTML = `<div class="callout warn"><span class="c-icon">${icon("alert")}</span><span><strong>Paste both texts.</strong> Add your resume and the job description, then run the check.</span></div>`;
+      return;
+    }
+    const rn = normText(resume), jn = normText(jd);
+    const jdTerms = SKILL_TERMS.filter(t => hasTerm(jn, t));
+    const matched = jdTerms.filter(t => hasTerm(rn, t));
+    const missing = jdTerms.filter(t => !hasTerm(rn, t));
+    let total = 0, got = 0;
+    jdTerms.forEach(t => { const w = CORE_TERMS.has(t) ? 2 : 1; total += w; if(matched.includes(t)) got += w; });
+    const score = total ? Math.round(got / total * 100) : 0;
+    const label = score >= 75 ? "Strong keyword match" : score >= 50 ? "Needs a few fixes" : "Low match for this job";
+    const words = resume.split(/\s+/).filter(Boolean).length;
+
+    const flags = [];
+    const bannedHits = BANNED_WORDS.filter(w => hasTerm(rn, w));
+    if(bannedHits.length) flags.push({level:"bad", text:"Buzzwords found: " + bannedHits.join(", ") + ". Replace them with a fact."});
+    const em = (resume.match(/\u2014/g) || []).length;
+    const en = (resume.match(/\u2013/g) || []).length;
+    if(em + en) flags.push({level:"bad", text:(em + en) + " em or en dash" + (em + en === 1 ? "" : "es") + " found. Use commas, colons or plain hyphens."});
+    const pipes = (resume.match(/\|/g) || []).length;
+    if(pipes) flags.push({level:"bad", text:pipes + " pipe" + (pipes === 1 ? "" : "s") + " found. Use commas or line breaks instead."});
+    const copied = copiedPhrase(resume, jd);
+    if(copied) flags.push({level:"bad", text:"Copied JD phrase (" + copied.split(" ").length + " words): \"" + copied + "\". Rewrite it in your own words."});
+    if(words > 650) flags.push({level:"warn", text:words + " words. A one-page fresher resume is usually 350-550 words."});
+    if(words < 150) flags.push({level:"warn", text:"Only " + words + " words. Add the missing facts instead of adjectives."});
+    if(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(resume)) flags.push({level:"warn", text:"No email address found in the resume text."});
+    if(!/linkedin\.com\/in\//i.test(resume)) flags.push({level:"warn", text:"No LinkedIn URL found."});
+    if(!/github\.com\//i.test(resume)) flags.push({level:"warn", text:"No GitHub URL found."});
+    const endings = (resume.match(/\b(ensuring|enabling|resulting in)\b/gi) || []).length;
+    if(endings) flags.push({level:"warn", text:endings + " bullet ending" + (endings === 1 ? "" : "s") + " use ensuring, enabling or resulting in. Cut the tail."});
+    const starters = {};
+    resume.split(/\n+/).forEach(line => {
+      const clean = line.trim();
+      if(!/^[•\-*]/.test(clean)) return;
+      const m = clean.replace(/^[•\-*]\s*/, "").match(/^([A-Za-z]+)/);
+      if(m) starters[m[1].toLowerCase()] = (starters[m[1].toLowerCase()] || 0) + 1;
+    });
+    const repeats = Object.keys(starters).filter(v => starters[v] >= 3);
+    if(repeats.length) flags.push({level:"warn", text:"Repeated bullet starters: " + repeats.join(", ") + ". Vary the verbs."});
+
+    const scoreCard = `<div class="ats-score-card">
+      <div class="ats-ring" style="--pct:${score}"><strong>${score}</strong><small>/100</small></div>
+      <div class="ats-score-copy">
+        <h3>${esc(label)}</h3>
+        <p>${matched.length} of ${jdTerms.length} role keywords found${jdTerms.length ? "" : ". Paste the full JD; no known skill keywords were detected"}. Words in your resume: ${words}.</p>
+        <p class="ats-note">Keyword match only. A recruiter still reads the resume. Never add a skill you cannot defend in an interview.</p>
+      </div>
+    </div>`;
+
+    const cols = jdTerms.length ? `<div class="ats-cols">
+      <div class="ats-box"><h4>Matched (${matched.length})</h4><div class="kw-row">${matched.length ? matched.map(k => `<span class="kw">${esc(k)}</span>`).join("") : `<span class="ats-note">None yet.</span>`}</div></div>
+      <div class="ats-box"><h4>Missing (${missing.length})</h4><div class="kw-row">${missing.length ? missing.map(k => `<span class="kw miss">${esc(k)}</span>`).join("") : `<span class="ats-note">No missing keywords from the list.</span>`}</div><p class="ats-note">Add only the ones you can explain in an interview.</p></div>
+    </div>` : "";
+
+    const flagBox = `<div class="ats-box ats-flags"><h4>Red flags</h4>${flags.length
+      ? `<ul class="flag-list">${flags.map(f => `<li class="${f.level}"><span class="flag-dot"></span><span>${esc(f.text)}</span></li>`).join("")}</ul>`
+      : `<p class="ats-ok">No banned words, em dashes, pipes or copied JD phrases found.</p>`}</div>`;
+
+    out.innerHTML = scoreCard + cols + flagBox;
+  }
 
   function linkGrid(items){
     return items.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span>↗</span></a>`).join("");
@@ -1286,6 +1587,11 @@
   }
 
   function renderActiveList(){
+    if(state.tab === "resume"){
+      $("result-count").textContent = "Local check";
+      return;
+    }
+
     if(state.tab === "hyderabad" || state.tab === "india"){
       const base = (state.tab === "india" ? (DATA.india || []) : (DATA.hyderabad || [])).filter(isOpen);
       const applied = base.filter(isApplied);
@@ -1398,7 +1704,8 @@
     india:"India-wide roles",
     walkins:"Walk-ins & events",
     hackathons:"Hackathons & data challenges",
-    tracker:"Tracker"
+    tracker:"Tracker",
+    resume:"Resume & ATS"
   };
 
   const SUBS = {
@@ -1406,7 +1713,8 @@
     india:"Remote-from-Hyderabad and clearly better relocation roles. Newest first.",
     walkins:"Upcoming only. Call the venue before travelling; a listing is not a confirmed vacancy.",
     hackathons:"Free entry only. Expired deadlines are removed; register on the organiser page.",
-    tracker:"Every lead you have touched. Applied roles leave the job feed and stay here."
+    tracker:"Every lead you have touched. Applied roles leave the job feed and stay here.",
+    resume:"Paste your resume and a JD. Check keywords, banned words, dashes, pipes and copied phrases. Nothing is uploaded."
   };
 
   const PLACEHOLDERS = {
@@ -1414,23 +1722,28 @@
     india:"Search role, company, skill or venue…",
     walkins:"Search event, venue, eligibility or contact…",
     hackathons:"Search hackathon, theme, venue or prize…",
-    tracker:"Search company, role, status or next action…"
+    tracker:"Search company, role, status or next action…",
+    resume:"Search is off on this tab."
   };
 
   function syncChrome(){
     const isJobs = state.tab === "hyderabad" || state.tab === "india";
+    const isResume = state.tab === "resume";
+    document.body.classList.toggle("resume-view", isResume);
     document.querySelectorAll(".tabs button").forEach(b => {
       const on = b.dataset.tab === state.tab;
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     document.querySelectorAll(".panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + state.tab));
-    $("layout").classList.toggle("wide", state.tab === "tracker");
+    $("layout").classList.toggle("wide", state.tab === "tracker" || isResume);
     $("filter-jobs").classList.toggle("hidden", !isJobs);
     $("filter-walkins").classList.toggle("hidden", state.tab !== "walkins");
     $("filter-hackathons").classList.toggle("hidden", state.tab !== "hackathons");
     $("sort-wrap").classList.toggle("hidden", !isJobs);
-    $("filter-toggle").classList.toggle("hidden", state.tab === "tracker");
+    $("filter-toggle").classList.toggle("hidden", state.tab === "tracker" || isResume);
+    const searchWrap = document.querySelector(".search-wrap");
+    if(searchWrap) searchWrap.classList.toggle("hidden", isResume);
     $("filter-toggle").setAttribute("aria-expanded", $("layout").classList.contains("filters-open") ? "true" : "false");
     $("result-title").textContent = TITLES[state.tab];
     $("result-sub").textContent = SUBS[state.tab];
@@ -1484,6 +1797,8 @@
     state.tab = tab;
     $("layout").classList.remove("filters-open");
     renderAll();
+    const btn = document.querySelector('.tabs button[data-tab="' + tab + '"]');
+    if(btn) btn.scrollIntoView({block:"nearest", inline:"nearest"});
   }
 
   function clearSearch(){
@@ -1563,6 +1878,23 @@
       return;
     }
     renderStaticLinks();
+    renderAtsStatic();
+
+    const atsRunBtn = $("ats-run");
+    if(atsRunBtn) atsRunBtn.addEventListener("click", atsRun);
+    const atsClearBtn = $("ats-clear");
+    if(atsClearBtn) atsClearBtn.addEventListener("click", () => {
+      $("ats-resume").value = "";
+      $("ats-jd").value = "";
+      $("ats-result").innerHTML = "";
+      $("ats-resume").focus();
+    });
+    ["ats-resume","ats-jd"].forEach(id => {
+      const el = $(id);
+      if(el) el.addEventListener("keydown", e => {
+        if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); atsRun(); }
+      });
+    });
 
     document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
     $("search-form").addEventListener("submit", e => { e.preventDefault(); renderAll(); $("search").blur(); });
@@ -1619,6 +1951,8 @@
 
     document.addEventListener("keydown", e => {
       if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
+        const sw = document.querySelector(".search-wrap");
+        if(sw && sw.classList.contains("hidden")) return;
         e.preventDefault();
         $("search").focus();
         $("search").select();
@@ -1631,6 +1965,8 @@
     const initial = location.hash.replace("#","");
     if(TABS.includes(initial)) state.tab = initial;
     renderAll();
+    const activeTab = document.querySelector(".tabs button.active");
+    if(activeTab) activeTab.scrollIntoView({block:"nearest", inline:"nearest"});
   }
 
   boot();
