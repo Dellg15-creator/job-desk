@@ -4,13 +4,14 @@
 
 A static dashboard of verified fresher job leads for a 2026 B.Tech CSE (Data Science) graduate: **Data Analyst / BI, MIS / Reporting, QA, and Business Analyst** roles, plus walk-in drives, free events and free analytics hackathons in Hyderabad or online.
 
-Open **`index.html`** (or the GitHub Pages URL) and use the five tabs:
+Open **`index.html`** (or the GitHub Pages URL) and use the six tabs:
 
 - **Hyderabad** — priority roles in the city, newest verified posting first.
 - **India-wide** — remote-from-India and relocation options, plus direct national search links.
 - **Walk-ins & events** — free job melas, drives and meetups with call-first warnings.
 - **Hackathons** — free analytics/data events with deadlines, team size, prizes, a prep angle and official links.
 - **Tracker** — the current status of each lead; applied roles live here only.
+- **Resume & ATS** — a local keyword check that never uploads your resume, plus keyword banks for 9 fresher tracks (analyst, MIS, QA, BA, data ops, junior data engineer, junior data scientist, graduate trainee and operations analyst).
 
 Every card carries a source link, a `VERIFIED` / `LIKELY` / `UNVERIFIED` label, experience, pay, the resume version to use, and the one detail to confirm before applying.
 
