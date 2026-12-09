@@ -1123,7 +1123,9 @@
     const month = d ? d.toLocaleDateString("en-IN", {month:"short"}) : "";
     const days = d ? daysUntil(d) : null;
     const soon = days !== null && days >= 0 && days <= 3;
-    const residential = /flat|residency|apartment/i.test(String(w.venue || ""));
+    const venueText = String(w.venue || "");
+    const businessVenue = /business park|technologies|tech park|floor|tower|office|hotel|convention|campus/i.test(venueText);
+    const residential = /flat|apartment/i.test(venueText) || (/residency/i.test(venueText) && !businessVenue);
     const link = w.link ? `<a class="btn primary" href="${esc(w.link)}" target="_blank" rel="noopener">Details ${icon("external")}</a>` : "";
     return `<article class="job-row" id="walk-${esc(w.id)}">
       <div class="date-tile${soon ? " soon" : ""}"><span>${day}</span><small>${esc(month)}</small></div>
