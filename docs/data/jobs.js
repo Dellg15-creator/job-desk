@@ -1,5 +1,5 @@
 window.JOB_DATA = {
-  updated: "2026-12-10T22:17:21+05:30",
+  updated: "2026-12-10T23:31:54+05:30",
   hyderabad: [
     {
       id: "hyd-amazon-lmaq",
@@ -238,6 +238,27 @@ window.JOB_DATA = {
       action: "Apply",
       priority: 1,
       relocation: "Relocation to Gurgaon"
+    },
+    {
+      id: "ind-accenture-sales-reporting",
+      company: "Accenture",
+      role: "Measurement and Reporting New Associate (AIOC-S01672805)",
+      track: "MIS",
+      location: "Bengaluru, India",
+      experience: "0–1 year in JD; 0–2 in header",
+      pay: "ND",
+      posted: "9 Dec 2026",
+      postedISO: "2026-12-09",
+      verifiedOn: "2026-12-10",
+      openConfirmed: true,
+      source: "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01672805_en",
+      status: "VERIFIED",
+      fit: "Sales reporting, dashboards and performance analysis. Your SureTrust reporting work and retail profitability project fit.",
+      verify: "Official Accenture page showed 'Apply for this job' with Job No. AIOC-S01672805 and Bengaluru on 10 Dec; foundit posted it on 9 Dec with a 0–1 year band. Confirm rotational shifts, fixed pay and 2026 graduate eligibility.",
+      resume: "MIS / Reporting",
+      action: "Apply",
+      priority: 1,
+      relocation: "Relocation to Bengaluru"
     }
   ],
   walkins: [
@@ -418,6 +439,14 @@ window.JOB_DATA = {
       status: "Ready to apply",
       next: "Apply with the Data Analyst CV; confirm Gurgaon work mode and 2026 eligibility",
       source: "https://jobs.zs.com/jobs/90357?lang=en-us"
+    },
+    {
+      date: "2026-12-10",
+      company: "Accenture",
+      role: "Measurement and Reporting New Associate (AIOC-S01672805)",
+      status: "Ready to apply",
+      next: "Apply with the MIS/Excel CV; confirm Bengaluru relocation, rotational shifts and 2026 eligibility",
+      source: "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01672805_en"
     }
   ]
 };
