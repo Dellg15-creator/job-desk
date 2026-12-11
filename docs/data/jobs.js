@@ -1,5 +1,5 @@
 window.JOB_DATA = {
-  updated: "2026-12-11T13:47:00+05:30",
+  updated: "2026-12-11T17:30:00+05:30",
   hyderabad: [
     {
       id: "hyd-snapper-qa",
@@ -279,6 +279,27 @@ window.JOB_DATA = {
       action: "Apply",
       priority: 1,
       relocation: "Relocation to Bengaluru"
+    },
+    {
+      id: "ind-amrita-data-analyst",
+      company: "Amrita Vishwa Vidyapeetham",
+      role: "Data Analyst @ Amritapuri",
+      track: "Analytics",
+      location: "Kollam, Kerala — Amritapuri campus",
+      experience: "Entry level; no years stated",
+      pay: "ND",
+      posted: "ND",
+      verifiedOn: "2026-12-11",
+      openConfirmed: true,
+      source: "https://www.amrita.edu/job/amritapuri-data-analyst/",
+      status: "VERIFIED",
+      fit: "Python (Pandas/NumPy), SQL and Excel for EDA, regression and research reporting. Your SureTrust analytics internship and 9,994-record retail profitability analysis fit; this is a project appointment, not a permanent graduate program.",
+      verify: "Official Amrita page showed Apply Online and 'Last date to apply December 19, 2026' on 11 Dec; the page was updated 9 Dec. It is on-site at Amritapuri, Kollam — the sheet labels it 'Remote - Kollam', but the official page does not. One position, project category. Confirm project duration, pay and relocation; a third-party listing says ₹4–6 LPA, not confirmed officially.",
+      resume: "Data Analyst",
+      action: "Apply",
+      priority: 2,
+      workMode: "On-site",
+      relocation: "Relocation to Kollam"
     }
   ],
   walkins: [
@@ -475,6 +496,14 @@ window.JOB_DATA = {
       status: "Ready to apply",
       next: "Apply through the official form with the QA CV; confirm salary, office days and manual-vs-automation split",
       source: "https://snapperit.com/jobs/automation-testing-engineer-fresher/"
+    },
+    {
+      date: "2026-12-11",
+      company: "Amrita Vishwa Vidyapeetham",
+      role: "Data Analyst @ Amritapuri",
+      status: "Ready to apply",
+      next: "Apply with the Data Analyst CV; confirm the 19 Dec deadline, project duration, pay and relocation to Kollam",
+      source: "https://www.amrita.edu/job/amritapuri-data-analyst/"
     }
   ]
 };
