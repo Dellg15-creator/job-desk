@@ -332,6 +332,32 @@
   .summary-tile span{display:block;font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .summary-tile.total{border-color:var(--orange-line);background:var(--orange-soft)}
   .summary-tile.total strong{color:var(--orange-ink)}
+  .applied-manager{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+  .applied-manager-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .applied-manager h3{margin:0;font-size:13px;letter-spacing:-.01em}
+  .applied-manager p{margin:3px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  .applied-list{display:grid;gap:7px;margin-top:11px}
+  .applied-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:9px;padding:8px 10px;flex-wrap:wrap}
+  .applied-row strong{display:block;font-size:12px;color:#0d1117}
+  .applied-row small{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);line-height:1.4}
+  .applied-actions{display:flex;flex-wrap:wrap;gap:6px}
+  .btn.small{font-size:11px;padding:6px 10px}
+  .btn.danger{background:var(--red-soft);border:1px solid var(--red-line);color:var(--red);font-size:11px;padding:6px 10px}
+  .btn.danger:hover{background:#fbdcdc;border-color:#f5b5b5}
+  .applied-empty{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+  .kit-overlay{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:18px}
+  .kit-modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 24px 70px rgba(15,23,42,.28)}
+  .kit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .kit-head h2{margin:0;font-size:18px;letter-spacing:-.02em}
+  .kit-head p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+  .kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+  .kit-box{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:11px 12px;margin-top:9px}
+  .kit-box h4{margin:0 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+  .kit-box p{margin:0;font-size:12px;line-height:1.55;color:#374151}
+  .kit-cover{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:12px;font-size:12px;line-height:1.65;color:#1f2937;margin-top:7px}
+  .kit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .kit-actions .btn{width:auto}
+  .kit-note{margin:12px 0 0;font-size:11px;line-height:1.55;color:var(--muted-2)}
   .table-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 1px rgba(16,24,40,.03)}
   table{width:100%;min-width:780px;border-collapse:collapse;font-size:12.5px}
   th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top}
@@ -473,6 +499,7 @@
     .walk-details{grid-template-columns:1fr}
     .ats-grid,.ats-cols,.bank-grid,.checklist{grid-template-columns:1fr}
     .ats-score-card{flex-direction:column;align-items:flex-start}
+    .kit-grid{grid-template-columns:1fr}
   }
   @media (max-width:560px){
     .topbar-side .top-updated{display:none}
@@ -733,6 +760,7 @@
         </section>
 
         <section id="panel-tracker" class="panel hidden" role="tabpanel" aria-labelledby="tab-tracker">
+          <div class="applied-manager" id="applied-manager"></div>
           <div class="tracker-summary" id="tracker-summary"></div>
           <div class="table-wrap">
             <table>
@@ -820,6 +848,16 @@
 </footer>
 
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<div class="kit-overlay hidden" id="kit-overlay" role="dialog" aria-modal="true" aria-labelledby="kit-title">
+  <div class="kit-modal">
+    <div class="kit-head">
+      <div><h2 id="kit-title">Application kit</h2><p id="kit-sub"></p></div>
+      <button type="button" class="btn ghost small" id="kit-close">Close</button>
+    </div>
+    <div id="kit-body"></div>
+  </div>
+</div>
 
 <script src="data/jobs.js"></script>
 <script>
@@ -1110,6 +1148,7 @@
         <span class="posted" title="${d ? esc(fmtLong(d)) : "Posting date not listed"}">${esc(postedLabel(j))}${checked ? " · " + esc(checked) : ""}</span>
         <div class="apply-actions">
           <a class="btn primary" href="${esc(j.source)}" target="_blank" rel="noopener">${esc(j.action || "Apply")} ${icon("external")}</a>
+          <button type="button" class="btn ghost small" data-kit="${esc(j.id)}">Application kit</button>
           <button type="button" class="btn applied" data-mark-applied="${esc(j.id)}">Mark applied</button>
         </div>
         <span class="source">${esc(domain(j.source))} · source</span>
@@ -1663,6 +1702,123 @@
       <div class="summary-tile"><strong>${offers}</strong><span>Offers</span></div>`;
   }
 
+  function renderAppliedManager(){
+    const el = $("applied-manager");
+    if(!el) return;
+    const rows = localRows.slice().sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")));
+    el.innerHTML = `<div class="applied-manager-head">
+      <div><h3>Applied manager</h3><p>These marks are saved only in this browser. Restore a role to the feed, clear them all, or export the tracker as CSV.</p></div>
+      <div class="applied-actions">
+        <button type="button" class="btn ghost small" data-export-tracker>Export CSV</button>
+        ${rows.length ? `<button type="button" class="btn danger" data-clear-applied>Clear ${rows.length} mark${rows.length === 1 ? "" : "s"}</button>` : ""}
+      </div>
+    </div>
+    ${rows.length ? `<div class="applied-list">${rows.map(r => {
+      const d = parseDate(r.date);
+      return `<div class="applied-row"><div><strong>${esc(r.company)}</strong><small>${esc(r.role)}${d ? " · " + esc(fmtShort(d)) : ""}</small></div><button type="button" class="btn ghost small" data-restore-applied="${esc(r.key)}">Restore to feed</button></div>`;
+    }).join("")}</div>` : `<p class="applied-empty">No browser-only applied marks. The feed and tracker are in sync with the deployed data.</p>`}`;
+  }
+
+  function csvCell(value){
+    return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
+  }
+
+  function exportTracker(){
+    const rows = trackerRows();
+    const header = ["Date","Company","Role","Status","Next action","Source"];
+    const lines = [header, ...rows.map(r => [r.date, r.company, r.role, r.status, r.next, r.source])].map(row => row.map(csvCell).join(","));
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "job-desk-tracker-" + todayISO() + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast("Tracker exported. Open the CSV in Excel or append the new rows to tracker.csv.");
+  }
+
+  function restoreApplied(key){
+    const row = localRows.find(r => r.key === key);
+    if(!row) return;
+    localRows = localRows.filter(r => r.key !== key);
+    saveLocal();
+    renderAll();
+    showToast(`<strong>${esc(row.company)}</strong> restored to the feed.`);
+  }
+
+  function clearApplied(){
+    const n = localRows.length;
+    if(!n) return;
+    if(!window.confirm(`Clear ${n} browser-only applied mark${n === 1 ? "" : "s"}? The roles will return to the feed. This does not change the deployed data.`)) return;
+    localRows = [];
+    saveLocal();
+    renderAll();
+    showToast("Applied marks cleared. The roles are back in the feed.");
+  }
+
+  function cleanLocation(value){
+    return String(value || "Hyderabad").replace(/\s*\([^)]*\)/g, "").replace(/\s+—\s+.*$/, "").trim() || "Hyderabad";
+  }
+
+  function coverNote(j){
+    const location = cleanLocation(j.location);
+    return `Dear ${j.company} Hiring Team,\n\nI'm applying for the ${j.role} role${location ? " in " + location : ""}. I'm a 2026 B.Tech CSE (Data Science) graduate based in Hyderabad, with a six-month analytics internship at SureTrust and hands-on work in SQL, Excel, Power BI, Python and data validation. I've built a 112,650-record Databricks data-quality pipeline and a 9,994-record retail profitability analysis.\n\nI'd welcome the chance to discuss how I can contribute to your team. My resume is attached.\n\nRegards,\nBellam Charan Kumar\nHyderabad`;
+  }
+
+  function openKit(id){
+    const all = [...(DATA.hyderabad || []), ...(DATA.india || [])];
+    const j = all.find(x => x.id === id);
+    if(!j) return;
+    $("kit-title").textContent = j.role;
+    $("kit-sub").textContent = j.company + " · " + j.location;
+    const note = coverNote(j);
+    $("kit-body").innerHTML = `
+      <div class="kit-grid">
+        <div class="kit-box"><h4>Use this CV</h4><p>${esc(j.resume || "Tailor the closest CV")}</p></div>
+        <div class="kit-box"><h4>Role facts</h4><p>${esc(j.experience || "ND")} · ${esc(j.pay && j.pay !== "ND" ? j.pay : "Pay not disclosed")}</p></div>
+      </div>
+      <div class="kit-box"><h4>Lead with</h4><p>${esc(j.fit || "")}</p></div>
+      <div class="kit-box"><h4>Check before submitting</h4><p>${esc(j.verify || "Open the source and confirm the details.")}</p></div>
+      <h4 style="margin:16px 0 0;font-size:12px">Short cover note</h4>
+      <div class="kit-cover" id="kit-cover">${esc(note)}</div>
+      <div class="kit-actions">
+        <a class="btn primary" href="${esc(j.source)}" target="_blank" rel="noopener">Open official application ${icon("external")}</a>
+        <button type="button" class="btn ghost small" data-copy-cover>Copy cover note</button>
+        <button type="button" class="btn ghost small" data-kit-close>Close</button>
+      </div>
+      <p class="kit-note">Use this as a starting point. Check the company name, role title and team detail on the official page. Do not add experience you cannot explain.</p>`;
+    $("kit-overlay").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("kit-close").focus(), 30);
+  }
+
+  function closeKit(){
+    $("kit-overlay").classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  function fallbackCopy(text){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("Cover note copied."); }
+    catch(e) { showToast("Copy failed. Select the note manually."); }
+    ta.remove();
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(() => showToast("Cover note copied.")).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
   function nextItems(){
     const items = [];
     (DATA.walkins || []).filter(isUpcomingWalk).forEach(w => {
@@ -1789,6 +1945,7 @@
     }
     renderActiveList();
     renderTrackerSummary();
+    renderAppliedManager();
     renderNext();
     updateSearchUI();
     updateFreshness();
@@ -1902,6 +2059,7 @@
     $("search-form").addEventListener("submit", e => { e.preventDefault(); renderAll(); $("search").blur(); });
     $("search").addEventListener("input", e => { state.q = e.target.value.trim(); renderAll(); });
     $("search-clear").addEventListener("click", clearSearch);
+    $("kit-close").addEventListener("click", closeKit);
     $("sort").addEventListener("change", e => { state.sort = e.target.value; renderAll(); });
     $("status").addEventListener("change", e => { state.status = e.target.value; renderAll(); });
     $("filter-toggle").addEventListener("click", () => {
@@ -1922,8 +2080,22 @@
     }));
 
     document.addEventListener("click", e => {
+      const kitBtn = e.target.closest("[data-kit]");
+      if(kitBtn){ openKit(kitBtn.dataset.kit); return; }
+
+      if(e.target.closest("[data-kit-close]")){ closeKit(); return; }
+      if(e.target.closest("[data-copy-cover]")){ copyText($("kit-cover").textContent); return; }
+
+      const restore = e.target.closest("[data-restore-applied]");
+      if(restore){ restoreApplied(restore.dataset.restoreApplied); return; }
+
+      if(e.target.closest("[data-clear-applied]")){ clearApplied(); return; }
+      if(e.target.closest("[data-export-tracker]")){ exportTracker(); return; }
+
       const mark = e.target.closest("[data-mark-applied]");
       if(mark){ markApplied(mark.dataset.markApplied); return; }
+
+      if(e.target === $("kit-overlay")){ closeKit(); return; }
 
       const quick = e.target.closest("[data-quick]");
       if(quick){
@@ -1959,6 +2131,7 @@
         $("search").focus();
         $("search").select();
       } else if(e.key === "Escape"){
+        if(!$("kit-overlay").classList.contains("hidden")){ closeKit(); return; }
         if(state.q) clearSearch();
         else $("search").blur();
       }
