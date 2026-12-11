@@ -826,7 +826,7 @@
         </section>
 
         <div class="notes-grid">
-          <div class="callout"><span class="c-icon" data-icon="bookmark"></span><span><strong>Live roles only.</strong> Closed or expired postings are not shown. When you apply or mark a role applied, it leaves the feed and stays in the tracker.</span></div>
+          <div class="callout"><span class="c-icon" data-icon="bookmark"></span><span><strong>Live roles only.</strong> Closed or expired postings are not shown. When you apply or mark a role applied, it leaves the feed and stays in the tracker. <button type="button" class="link-btn" data-goto-tracker>Manage applied marks</button></span></div>
           <div class="callout"><span class="c-icon" data-icon="shield"></span><span><strong>No fees. No originals.</strong> Never pay a registration, training or offer fee; never hand over original certificates. Applications and calls are yours to complete.</span></div>
         </div>
       </section>
@@ -2080,6 +2080,13 @@
     }));
 
     document.addEventListener("click", e => {
+      if(e.target.closest("[data-goto-tracker]")){
+        setTab("tracker");
+        const manager = $("applied-manager");
+        if(manager) manager.scrollIntoView({block:"start", behavior:"smooth"});
+        return;
+      }
+
       const kitBtn = e.target.closest("[data-kit]");
       if(kitBtn){ openKit(kitBtn.dataset.kit); return; }
 
