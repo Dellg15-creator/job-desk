@@ -36,7 +36,7 @@ window.JOB_DATA = {
       source: "https://jobs.pragmaedge.com/jobs/Careers/27074000051616463/Jr-Quality-Analyst-with-AI---Hyd?source=CareerSite",
       status: "VERIFIED",
       fit: "Manual testing, test cases, defect logging and SQL validation. Your data-validation work, defect reports and documentation fit; automation/AI testing is a learning area, not claimed experience.",
-      verify: "Official Pragma Edge careers portal showed the role 'In-progress' with an 'I'm interested' application action on 12 Dec; posted 9 Dec 2026. Trainee role with structured onboarding. Confirm stipend/salary, training duration, shift and how much of the AI testing work is taught on the job.",
+      verify: "Official Pragma Edge careers portal showed the role 'In-progress' with an 'I'm interested' application action on 12 Dec; posted 9 Dec 2026. Trainee role with structured onboarding. A Naukri mirror lists '13–14 years', almost certainly a parsing error; confirm fresher eligibility with HR. Confirm stipend/salary, training duration, shift and how much of the AI testing work is taught on the job.",
       resume: "Quality Analyst",
       action: "Apply",
       priority: 1
@@ -394,7 +394,7 @@ window.JOB_DATA = {
       company: "Pragma Edge",
       role: "Jr Quality Analyst with AI (Quality Analyst Trainee)",
       status: "Ready to apply",
-      next: "Apply through the official portal with the QA CV; confirm stipend, training duration and shift",
+      next: "Apply through the official portal with the QA CV; confirm fresher eligibility (Naukri mirror says 13–14 years), stipend and shift",
       source: "https://jobs.pragmaedge.com/jobs/Careers/27074000051616463/Jr-Quality-Analyst-with-AI---Hyd?source=CareerSite"
     },
     {
