@@ -1,5 +1,5 @@
 window.JOB_DATA = {
-  updated: "2026-12-12T13:10:00+05:30",
+  updated: "2026-12-12T15:10:00+05:30",
   hyderabad: [
     {
       id: "hyd-snapper-qa",
@@ -320,6 +320,48 @@ window.JOB_DATA = {
       priority: 2,
       workMode: "On-site",
       relocation: "Relocation to Kollam"
+    },
+    {
+      id: "ind-citi-reg-reporting",
+      company: "Citi",
+      role: "Cash and Trade Proc Analyst 1 — C09 (Regulatory Reporting)",
+      track: "MIS",
+      location: "Mumbai, India (hybrid)",
+      experience: "Entry level; relevant experience preferred, no numeric minimum",
+      pay: "ND",
+      posted: "2 Dec 2026",
+      postedISO: "2026-12-02",
+      verifiedOn: "2026-12-12",
+      openConfirmed: true,
+      source: "https://jobs.citi.com/job/-/-/287/104068994736",
+      status: "VERIFIED",
+      fit: "Prepares and files bank regulatory reports, checks data accuracy and completeness, investigates variances and documents process notes. Your SureTrust reporting, reconciliation and data-validation work fits; financial regulations are a learning area.",
+      verify: "Official Citi page showed 'Apply' and 'Posted: Dec. 02, 2026' on 12 Dec; req 261011984, Mumbai hybrid, C09 Analyst 1. The page says previous relevant experience is preferred, not required, and gives no numeric years. Confirm fixed pay, shift, hybrid days and whether a B.Tech CSE graduate without finance experience is considered.",
+      resume: "MIS / Reporting",
+      action: "Apply",
+      priority: 2,
+      relocation: "Relocation to Mumbai"
+    },
+    {
+      id: "ind-veradigm-support",
+      company: "Veradigm",
+      role: "Associate Technical Support Consultant (JR11160)",
+      track: "BA",
+      location: "Pune, India (hybrid)",
+      experience: "Entry level; no numeric minimum (support exposure preferred)",
+      pay: "ND",
+      posted: "1 Dec 2026",
+      postedISO: "2026-12-01",
+      verifiedOn: "2026-12-12",
+      openConfirmed: true,
+      source: "https://veradigm.wd12.myworkdayjobs.com/VR/job/Pune-India/Associate-Technical-Support-Consultant_JR11160-1",
+      status: "VERIFIED",
+      fit: "Troubleshoots product issues, tracks and documents support cases, runs quality/case audits and works with SQL/DB and application configuration. Your documentation, defect logging and stakeholder communication fit; healthcare product knowledge is a learning area.",
+      verify: "Official Veradigm Workday page showed the role live with an application action on 12 Dec; posted 1 Dec 2026, Pune hybrid, JR11160. The JD asks for basic product knowledge and software-support troubleshooting but gives no numeric years. Confirm fixed pay, shift, on-call/end-of-quarter expectations and whether a fresher with analytics rather than support experience is considered.",
+      resume: "Business Analyst",
+      action: "Apply",
+      priority: 3,
+      relocation: "Relocation to Pune"
     }
   ],
   walkins: [],
@@ -389,6 +431,22 @@ window.JOB_DATA = {
     }
   ],
   tracker: [
+    {
+      date: "2026-12-12",
+      company: "Citi",
+      role: "Cash and Trade Proc Analyst 1 — C09 (Regulatory Reporting)",
+      status: "Ready to apply",
+      next: "Apply with the MIS/Reporting CV; confirm fixed pay, shift, hybrid days and finance-experience expectation",
+      source: "https://jobs.citi.com/job/-/-/287/104068994736"
+    },
+    {
+      date: "2026-12-12",
+      company: "Veradigm",
+      role: "Associate Technical Support Consultant (JR11160)",
+      status: "Ready to apply",
+      next: "Apply with the Business Analyst CV; confirm fixed pay, shift, on-call and fresher eligibility",
+      source: "https://veradigm.wd12.myworkdayjobs.com/VR/job/Pune-India/Associate-Technical-Support-Consultant_JR11160-1"
+    },
     {
       date: "2026-12-12",
       company: "Pragma Edge",
