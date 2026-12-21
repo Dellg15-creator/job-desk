@@ -16,7 +16,7 @@ window.JOB_DATA = {
       source: "https://thermofisher.wd5.myworkdayjobs.com/ThermoFisherCareers/job/Hyderabad-India/Software-Test-Engineer-I_R-01379612",
       status: "VERIFIED",
       fit: "Test plans, test cases, defect tracking and Python scripting for scientific instruments and lab automation. Your data-validation checks, defect logging and Python work fit; Selenium/JUnit, ISTQB and CI/CD are learning areas, not claimed experience.",
-      verify: "Official Thermo Fisher Workday page/API showed canApply:true, posted 21 Dec 2026 (startDate 2026-12-21), Full time, Fully Onsite Hyderabad on 21 Dec; Bachelor's required, no prior experience required; CS/Software/Electronics preferred; ISTQB, Selenium/TestComplete/JUnit, JIRA/TestRail/ALM and Python/Java/JavaScript listed. Confirm fixed pay, shift, training and fresher eligibility; automation tools and ISTQB are preferred, not all required.",
+      verify: "Official Thermo Fisher Workday API showed canApply:true, posted 21 Dec 2026 (startDate 2026-12-21), Full time, Fully Onsite Hyderabad on 21 Dec; Bachelor's required and 'no prior experience required', yet the JD also lists strong knowledge of testing methodology, Python/Java/JavaScript, test automation tools (Selenium/TestComplete/JUnit), JIRA/TestRail/ALM, CI/CD and performance/API testing; ISTQB and CS/Software/Electronics are marked preferred. Confirm fixed pay, shift, training and how strictly the tool bullets are screened.",
       resume: "Quality Analyst",
       action: "Apply",
       priority: 1
